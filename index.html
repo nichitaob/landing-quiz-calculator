@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruleta: bucătării la comandă pentru blocurile din Chișinău</title>
+<meta name="description" content="Bucătării făcute pe măsura apartamentului tău din Chișinău. Măsurare gratuită, montaj în 21 de zile, prețul calculat pe loc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+
+
+<div class="split" id="top">
+  <main class="reading">
+    <header class="bar">
+      <a class="wordmark" href="#top">Ruleta</a>
+      <nav aria-label="Secțiuni">
+        <a href="#calcul">Prețul tău</a>
+        <a href="#cum">Cum lucrăm</a>
+        <a href="#preturi">Prețuri</a>
+        <a href="#intrebari">Întrebări</a>
+      </nav>
+      <a class="btn btn-small" href="#masurare">Măsurare gratuită</a>
+    </header>
+
+    <section class="card hero">
+      <div class="tape" aria-hidden="true"></div>
+      <h1>Bucătării pe centimetru</h1>
+      <p class="lead">Ruleta face bucătării la comandă pentru apartamentele din Chișinău. Venim cu ruleta acasă, gratuit, și montăm totul în 21 de zile.</p>
+      <a class="btn" href="#calcul">Calculează prețul</a>
+      <p class="hero-links"><a href="#cum">Cum lucrăm</a><a href="#preturi">Prețuri</a><a href="#masurare">Programează măsurarea</a></p>
+    </section>
+
+    <section id="calcul" class="calc" aria-labelledby="calc-h">
+      <h2 id="calc-h">Află prețul în un minut</h2>
+      <p>Răspunde la câteva întrebări. Planul bucătăriei se redesenează la fiecare alegere, cu prețul lângă el.</p>
+
+      <noscript><p>Calculatorul are nevoie de JavaScript. Prețurile pe metru sunt mai jos, la <a href="#preturi">Prețuri</a>, sau sună-ne: +373 22 000 000.</p></noscript>
+      <form id="quiz" class="quiz">
+        <fieldset>
+          <legend>În ce bloc stai?</legend>
+          <p class="hint">Știm cam ce dimensiuni are bucătăria în fiecare serie. Le poți corecta mai jos.</p>
+          <div class="choices" data-name="block"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ce formă să aibă?</legend>
+          <div class="choices" data-name="shape"></div>
+        </fieldset>
+
+        <fieldset class="walls">
+          <legend>Lungimea pereților</legend>
+          <label class="wall" data-wall="0">Peretele principal <output></output><input type="range" min="150" max="600" step="5"></label>
+          <label class="wall" data-wall="1">Peretele din stânga <output></output><input type="range" min="120" max="450" step="5"></label>
+          <label class="wall" data-wall="2">Peretele din dreapta <output></output><input type="range" min="120" max="450" step="5"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Fațadele</legend>
+          <div class="choices" data-name="front"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Blatul</legend>
+          <div class="choices" data-name="top"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ce mai vrei înăuntru?</legend>
+          <div class="choices" data-name="extras" data-multi></div>
+        </fieldset>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <p class="sum" id="sum">—</p>
+        <p id="sum-note">Atât ar costa bucătăria ta, cu montaj. Prețul exact îl spunem după măsurare; de obicei iese în intervalul acesta.</p>
+      </div>
+    </section>
+
+    <section id="masurare" class="booking" aria-labelledby="book-h">
+      <h2 id="book-h">Programează măsurarea</h2>
+      <p>Vine Andrei, cu ruleta și mostrele de fațade. Durează 40 de minute și nu te obligă la nimic.</p>
+      <form id="lead" class="lead-form">
+        <label>Numele<input name="name" autocomplete="name" required></label>
+        <label>Telefonul<input name="phone" type="tel" autocomplete="tel" required placeholder="069 123 456"></label>
+        <label>Sectorul
+          <select name="district">
+            <option>Botanica</option><option>Ciocana</option><option>Râșcani</option><option>Centru</option><option>Buiucani</option><option>Suburbii</option>
+          </select>
+        </label>
+        <label>Când îți convine<select name="when"><option>În zilele de lucru, seara</option><option>Sâmbătă</option><option>Oricând</option></select></label>
+        <button class="btn" type="submit">Trimite cererea</button>
+        <p class="form-status" id="lead-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <aside class="stage" aria-label="Planul bucătăriei și prețul">
+    <div class="stage-plan" id="plan"></div>
+    <dl class="stage-facts">
+      <div><dt>Mobilier</dt><dd id="f-metres">—</dd></div>
+      <div><dt>Fațade</dt><dd id="f-front">—</dd></div>
+      <div><dt>Preț estimat</dt><dd id="f-price">—</dd></div>
+    </dl>
+  </aside>
+</div>
+
+<section id="cum" class="how" aria-labelledby="how-h">
+  <div class="how-text">
+    <h2 id="how-h">Douăzeci și una de zile</h2>
+    <p>Atât trece de la prima măsurare până la ultimul mâner pus. Facem cel mult șase bucătării pe lună, ca să nu stea nimeni la coadă și să nu grăbim montajul.</p>
+  </div>
+  <div class="slip">
+    <h3>Prima săptămână</h3>
+    <p class="row"><span>Măsurare acasă, cu mostre</span><i></i><span>40 min</span></p>
+    <p class="row"><span>Proiect 3D și preț fix</span><i></i><span>2 zile</span></p>
+    <p class="row"><span>Avans 50% și comanda materialelor</span><i></i><span>o zi</span></p>
+    <h3>În atelier</h3>
+    <p class="row"><span>Tăiere și cant pe PAL sau MDF</span><i></i><span>4 zile</span></p>
+    <p class="row"><span>Vopsire fațade (la MDF)</span><i></i><span>6 zile</span></p>
+    <p class="row"><span>Asamblare de probă</span><i></i><span>2 zile</span></p>
+    <h3>La tine acasă</h3>
+    <p class="row"><span>Montaj, blat, chiuvetă, tehnica</span><i></i><span>o zi</span></p>
+    <p class="row"><span>Reglaj după o săptămână de folosit</span><i></i><span>gratuit</span></p>
+    <p class="row total"><span>Bucătăria gata, cu garanție 5 ani</span><span>21 de zile</span></p>
+  </div>
+</section>
+
+<section id="preturi" class="prices" aria-labelledby="prices-h">
+  <div class="prices-side">
+    <h2 id="prices-h">Prețurile</h2>
+    <img src="assets/end-grain-cutting-board.jpg" alt="Lemn tăiat pe capăt, lipit în tablă de tocat" width="1920" height="2560" loading="lazy">
+  </div>
+  <div class="menu">
+    <div class="group">
+      <h3>Mobilier, pe metru liniar (lei)</h3>
+      <p class="item"><span>PAL Egger, mat</span><span>9 200</span></p><p class="desc">Dulapuri jos și sus, balamale Blum cu închidere lină.</p>
+      <p class="item"><span>MDF vopsit, mat</span><span>13 600</span></p><p class="desc">Orice culoare din paleta RAL, vopsit în atelier.</p>
+      <p class="item"><span>Furnir de stejar</span><span>17 800</span></p><p class="desc">Stejar natural pe MDF, ulei sau lac mat.</p>
+    </div>
+    <div class="group">
+      <h3>Blat, pe metru (lei)</h3>
+      <p class="item"><span>Laminat 38 mm</span><span>1 150</span></p><p class="desc">Rezistent la apă pe muchii, zeci de decoruri.</p>
+      <p class="item"><span>HPL compact 12 mm</span><span>3 900</span></p><p class="desc">Subțire, plin, nu se umflă niciodată.</p>
+      <p class="item"><span>Cuarț</span><span>7 600</span></p><p class="desc">Piatră compozită, decupaj pentru chiuvetă inclus.</p>
+    </div>
+    <div class="group">
+      <h3>În plus (lei)</h3>
+      <p class="item"><span>Coloană pentru frigider</span><span>9 400</span></p><p class="desc">Frigiderul încorporat dispare în spatele unei uși.</p>
+      <p class="item"><span>Coloană pentru cuptor</span><span>6 800</span></p><p class="desc">Cuptorul la înălțimea ochilor, nu la genunchi.</p>
+      <p class="item"><span>Lumină LED sub dulapuri</span><span>2 300</span></p><p class="desc">Bandă caldă, cu întrerupător pe senzor.</p>
+      <p class="item"><span>Sertare Blum Legrabox</span><span>4 200</span></p><p class="desc">În loc de uși jos, pentru oale și farfurii.</p>
+    </div>
+    <div class="group">
+      <h3>Gratuit</h3>
+      <p class="item"><span>Măsurarea și proiectul 3D</span><span>0</span></p><p class="desc">Chiar dacă nu comanzi la noi.</p>
+      <p class="item"><span>Transportul în Chișinău</span><span>0</span></p><p class="desc">Suburbiile: 300 lei.</p>
+    </div>
+  </div>
+</section>
+
+<section class="materials" aria-labelledby="mat-h">
+  <div class="materials-head">
+    <h2 id="mat-h">Din ce le facem</h2>
+    <p>7 fotografii</p>
+  </div>
+  <div class="row-scroll" tabindex="0" aria-label="Fotografii cu materiale, derulează orizontal">
+    <figure class="m-tall"><img src="assets/a-piece-of-processed-wood-on-a.jpg" alt="O bucată de lemn prelucrat pe un banc de lucru" width="1920" height="2876" loading="lazy"></figure>
+    <div class="m-pair">
+      <figure><img src="assets/tape-measure-colored.jpg" alt="Ruletă de măsurat, desfăcută" width="1920" height="1278" loading="lazy"></figure>
+      <figure><img src="https://picsum.photos/id/635/1200/900" alt="Căni emailate și un ceainic pe o masă de lemn" width="1200" height="900" loading="lazy"></figure>
+    </div>
+    <figure class="m-wide"><img src="assets/carpenters-workbench-in-a-shop.jpg" alt="Banc de tâmplărie într-un atelier" width="1920" height="1282" loading="lazy"></figure>
+    <div class="m-pair">
+      <figure><img src="https://picsum.photos/id/625/1200/900" alt="Masă de lemn cu scaune albe lângă ferestre mari" width="1200" height="900" loading="lazy"></figure>
+      <figure class="swatches" aria-label="Trei fațade: alb mat, verde salvie, stejar">
+        <span style="background:#f4f2ee"></span><span style="background:#6f8a76"></span><span style="background:#c08a52"></span>
+      </figure>
+    </div>
+    <figure class="m-tall"><img src="https://picsum.photos/id/312/1200/1600" alt="Miere curgând într-un bol alb" width="1200" height="1600" loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="intrebari" class="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Întrebări</h2>
+  <div class="faq-text">
+    <p><b>De ce e prețul un interval?</b> Pereții din blocurile vechi rar sunt drepți, iar țevile și ventilația nu stau niciodată unde scrie în proiect. După măsurare prețul devine fix și nu se mai schimbă.</p>
+    <p><b>Măsurarea chiar e gratuită?</b> Da, în tot Chișinăul. Primești și proiectul 3D, chiar dacă alegi pe altcineva.</p>
+    <p><b>Tehnica o cumpăr eu?</b> Cum vrei. O poți lua singur după lista noastră de dimensiuni, sau o aducem noi la prețul magazinului.</p>
+    <p><b>Puneți și chiuveta, cuptorul, hota?</b> Da, montajul include racordarea chiuvetei și a tehnicii încorporate. Gazul îl conectează doar Moldovagaz, noi pregătim locul.</p>
+    <p><b>Cât costă scoaterea bucătăriei vechi?</b> 600 de lei, cu tot cu dusul la gunoi.</p>
+    <p><b>Se poate în rate?</b> Da, prin bancă, până la 12 luni fără dobândă la sumele peste 30 000 de lei.</p>
+    <p><b>Ce garanție dați?</b> Cinci ani pe mobilier și pe balamale, doi ani pe montaj. Dacă o ușă se lasă, venim și o reglăm.</p>
+    <p><b>Lucrați și în afara Chișinăului?</b> În raza de 40 km, cu transport de 300 de lei.</p>
+    <p><b>Pot vedea materialele înainte?</b> Andrei aduce mostrele la măsurare. Sau treci pe la atelier, pe strada Uzinelor, sâmbăta.</p>
+  </div>
+</section>
+
+<section class="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" class="contact-line">Trimite-ne o poză cu bucătăria de acum</h2>
+  <p class="contact-sub">Îți spunem în aceeași zi ce se poate face în ea și cât ar costa.</p>
+  <a class="mail" href="mailto:salut@ruleta.example">salut@<br class="br-phone">ruleta.example</a>
+  <p class="contact-foot"><span>+373 22 000 000 · str. Uzinelor, Chișinău</span><span><a href="#top">Telegram</a> · <a href="#top">Instagram</a></span></p>
+</section>
+
+<footer class="foot">
+  <div class="foot-photo"><img src="assets/apartment-building-chisinau-flickr-dave-proffer-7.jpg" alt="Bloc de locuit din Chișinău, văzut de pe un balcon" width="1920" height="1440" loading="lazy"></div>
+  <div class="foot-menu">
+    <p class="wordmark">Ruleta</p>
+    <nav aria-label="Subsol">
+      <a href="#calcul">Prețul tău</a><a href="#cum">Cum lucrăm</a><a href="#preturi">Prețuri</a><a href="#intrebari">Întrebări</a><a href="#masurare">Măsurare</a>
+    </nav>
+    <p class="credits">Fotografii: <a href="https://commons.wikimedia.org/w/index.php?curid=18123908">„Apartment building, Chișinău”</a> de Dave Proffer, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=197345498">„Carpenters workbench in a shop”</a> și <a href="https://commons.wikimedia.org/w/index.php?curid=201833951">„A piece of processed wood on a carpenters workbench”</a> de Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=108730332">„End grain cutting board”</a> de Hu Nhu, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=7892806">„Tape measure colored”</a> de Simon A. Eugster, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; toate prin Wikimedia Commons. Interioare: Unsplash, prin picsum.photos.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
