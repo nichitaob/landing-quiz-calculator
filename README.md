@@ -1,5 +1,7 @@
 # Ruleta: landing page with a kitchen price calculator
 
+**Live demo:** https://nichitaob.github.io/landing-quiz-calculator/
+
 One-page site for a made-to-measure kitchen workshop in Chișinău. The visitor answers six short
 questions (apartment block series, layout, wall lengths, fronts, worktop, extras) and the page redraws
 a to-scale plan of their kitchen with a price range next to it, then books a free home measurement.
